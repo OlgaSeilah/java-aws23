@@ -2,8 +2,8 @@ import java.util.Objects;
 
 public class Length {
 
-    private double number; // СКОЛЬКО метров, сантиметров и тд
-    private LengthUnit lengthUnit; // единицы измерения (метры, сантиметры и тд)
+    private double number;
+    private LengthUnit lengthUnit;
 
     public Length(double number, LengthUnit lengthUnit) {
         this.number = number;
@@ -21,6 +21,7 @@ public class Length {
     public Length plus(Length otherLength) {
         Length thisInMeters = this.convert(LengthUnit.M);
         Length otherInMeters = otherLength.convert(LengthUnit.M);
+
         return new Length(thisInMeters.number + otherInMeters.number, LengthUnit.M);
     }
 
@@ -55,7 +56,4 @@ public class Length {
         return number;
     }
 
-    public LengthUnit getLengthUnit() {
-        return lengthUnit;
-    }
 }
