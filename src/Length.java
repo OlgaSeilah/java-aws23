@@ -2,8 +2,8 @@ import java.util.Objects;
 
 public class Length {
 
-    private double number;
-    private LengthUnit lengthUnit;
+    private final double number;
+    private final LengthUnit lengthUnit;
 
     public Length(double number, LengthUnit lengthUnit) {
         this.number = number;
