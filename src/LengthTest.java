@@ -25,7 +25,7 @@ public class LengthTest {
     @Test
     void testMinus() {
         Length res = new Length(0, LengthUnit.M);
-        assertEquals(res, l1.minus(l2)); // 0
+        assertEquals(res, l1.minus(l2));
 
         res = new Length(0, LengthUnit.CM);
         assertEquals(res, l2.minus(l1));

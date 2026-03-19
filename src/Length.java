@@ -1,3 +1,5 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Objects;
 
 public class Length {
@@ -14,7 +16,10 @@ public class Length {
         Length thisInMeters = this.convert(LengthUnit.M);
         Length otherInMeters = otherLength.convert(LengthUnit.M);
 
-        return new Length(thisInMeters.number - otherInMeters.number, LengthUnit.M);
+        BigDecimal firstNumber = new BigDecimal(thisInMeters.number).setScale(4, RoundingMode.HALF_UP);
+        BigDecimal secondNumber = new BigDecimal(otherInMeters.number).setScale(4, RoundingMode.HALF_UP);
+
+        return new Length(firstNumber.subtract(secondNumber).doubleValue(), LengthUnit.M);
     }
 
 
@@ -22,7 +27,10 @@ public class Length {
         Length thisInMeters = this.convert(LengthUnit.M);
         Length otherInMeters = otherLength.convert(LengthUnit.M);
 
-        return new Length(thisInMeters.number + otherInMeters.number, LengthUnit.M);
+        BigDecimal firstNumber = new BigDecimal(thisInMeters.number).setScale(4, RoundingMode.HALF_UP);
+        BigDecimal secondNumber = new BigDecimal(otherInMeters.number).setScale(4, RoundingMode.HALF_UP);
+
+        return new Length(firstNumber.add(secondNumber).doubleValue(), LengthUnit.M);
     }
 
     public Length convert(LengthUnit targetUnit) {
@@ -32,10 +40,15 @@ public class Length {
 
     @Override
     public String toString() {
-        int num = (int) this.number;
+        BigDecimal bDNumber = new BigDecimal(this.number);
 
-        return num + this.lengthUnit.unitName;
+        if (bDNumber.scale() == 0) {
+            return bDNumber + this.lengthUnit.unitName;
+        }
+
+        return bDNumber.setScale(1, RoundingMode.HALF_UP) + this.lengthUnit.unitName;
     }
+
 
     @Override
     public boolean equals(Object o) {
@@ -44,12 +57,17 @@ public class Length {
         Length thisInMeters = this.convert(LengthUnit.M);
         Length otherInMeters = length.convert(LengthUnit.M);
 
-        return thisInMeters.number == otherInMeters.number;
+        BigDecimal firstNumber = new BigDecimal(thisInMeters.number).setScale(4, RoundingMode.HALF_UP);
+        BigDecimal secondNumber = new BigDecimal(otherInMeters.number).setScale(4, RoundingMode.HALF_UP);
+
+        return firstNumber.compareTo(secondNumber) == 0;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(number, lengthUnit);
+        BigDecimal inMeters = new BigDecimal(this.convert(LengthUnit.M).number)
+                .setScale(4, RoundingMode.HALF_UP);
+        return Objects.hash(inMeters);
     }
 
     public double getNumber() {
